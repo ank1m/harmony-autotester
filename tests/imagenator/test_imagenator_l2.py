@@ -61,7 +61,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
             variables=filtering_variables[0],
-            max_results=1,
+            max_results=3,
             format="image/png"
         )
 
@@ -106,12 +106,12 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
 
     Will ensure:
 
-    * One "data" file is included in the output STAC.
+    * Three "data" files are included in the output STAC.
     * Output file has the expected tags in the filename.
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
-    assert len(data_links) == 3, 'Should have 3 png output file'
+    assert len(data_links) == 3, 'Should have 3 output files'
 
     # All output files should have the correct processing tags.
     processing_tags = ['reformatted']
