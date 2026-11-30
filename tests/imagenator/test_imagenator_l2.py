@@ -1,39 +1,37 @@
 """pytest suite for Harmony imagenator converter."""
-import json
-from urllib import request
-from typing import Any
+
 from harmony import CapabilitiesRequest, Collection
 
 from tests.conftest import AutotesterRequest
 from tests.umm_g_utilities import (
-    generate_near_full_variable_subset,
+    get_filter_variables,
 )
 
-def get_filter_variables(
-    capabilities: dict[str, Any],
-) -> list[str]:
-    """Returns list of variables that can be used for filtering
-
-    Removes one variable from the full variable list to avoid
-    requesting all variables during subsetting tests.
-    """
-    vars = []
-    variables = capabilities.get('variables', None)
-    if not variables:
-        return vars
-    cmr_url="https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
-    for variable in variables:
-        cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
-    cmr_response = request.urlopen(cmr_url)
-    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
-    for item in cmr_results['items']:
-        umm = item.get("umm", None)
-        rurl = umm.get("RelatedURLs", None)
-        if rurl:
-            for r in rurl:
-                if r["URLContentType"] == "VisualizationURL":
-                    vars.append(umm["Name"])
-    return vars
+#def get_filter_variables(
+#    capabilities: dict[str, Any],
+#) -> list[str]:
+#    """Returns list of variables that can be used for filtering
+#
+#    Removes one variable from the full variable list to avoid
+#    requesting all variables during subsetting tests.
+#    """
+#    vars = []
+#    variables = capabilities.get('variables', None)
+#    if not variables:
+#        return vars
+#    cmr_url="https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+#    for variable in variables:
+#        cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
+#    cmr_response = request.urlopen(cmr_url)
+#    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
+#    for item in cmr_results['items']:
+#        umm = item.get("umm", None)
+#        rurl = umm.get("RelatedURLs", None)
+#        if rurl:
+#            for r in rurl:
+#                if r["URLContentType"] == "VisualizationURL":
+#                    vars.append(umm["Name"])
+#    return vars
 
 def test_imagenator_l2(failed_tests, harmony_client, service_collection):
     """Run a request against the imagenator_l2 chain and make sure it is successful.
@@ -70,7 +68,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-
+        
         # Check the response was successful
         assert result_json['status'] == 'successful', (
             f'Harmony request failed:\n\n{result_json["message"]}'

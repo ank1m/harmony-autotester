@@ -2,7 +2,9 @@
 
 from datetime import datetime
 from typing import Any
+from urllib import request
 
+import json
 
 def get_granule_filename(granule: dict[str, Any]) -> str:
     """Extract the granule filename from the UMM RelatedUrls."""
@@ -167,3 +169,34 @@ def generate_near_full_variable_subset(
         return [item['name'] for item in variables[:-1]]
 
     return ['all']
+
+def get_filter_variables(
+    capabilities: dict[str, Any],
+) -> list[str]:
+    """Returns list of variables that can be used for filtering. Looks for 
+        visualization relatedURL.
+    """
+    vars = []
+    variables = capabilities.get('variables', None)
+    if not variables:
+        return vars
+    
+    # Set base cmr_url based on environment and then build CMR query based on variables
+    #  in collection.
+    if "cmr.uat" in capabilities['services'][0]['href']:
+        cmr_url = "https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+    else:
+        cmr_url = "https://cmr.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+    for variable in variables:
+        cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
+        
+    cmr_response = request.urlopen(cmr_url)
+    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
+    for item in cmr_results['items']:
+        umm = item.get("umm", None)
+        rurl = umm.get("RelatedURLs", None)
+        if rurl:
+            for r in rurl:
+                if r["URLContentType"] == "VisualizationURL":
+                    vars.append(umm["Name"])
+    return vars
