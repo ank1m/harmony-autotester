@@ -18,20 +18,21 @@ def get_filter_variables(
     requesting all variables during subsetting tests.
     """
     vars = []
-    variables = capabilities.get('variables')
-    # !! set URL based on E
+    variables = capabilities.get('variables', None)
+    if not variables:
+        return vars
     cmr_url="https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
     for variable in variables:
         cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
     cmr_response = request.urlopen(cmr_url)
     cmr_results = json.loads(cmr_response.read().decode('utf-8'))
     for item in cmr_results['items']:
-        umm = item.get('umm', None)
-        rurl = umm.get('RelatedURLs', None)
+        umm = item.get("umm", None)
+        rurl = umm.get("RelatedURLs", None)
         if rurl:
             for r in rurl:
-                if r['URLContentType'] == 'VisualizationURL':
-                    vars.append(umm['Name'])
+                if r["URLContentType"] == "VisualizationURL":
+                    vars.append(umm["Name"])
     return vars
 
 def test_imagenator_l2(failed_tests, harmony_client, service_collection):
@@ -107,12 +108,13 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
 
     Will ensure:
 
-    * Three "data" files are included in the output STAC.
+    * "data" files are included in the output STAC. 3 data files produced for
+      each reformatted file
     * Output file has the expected tags in the filename.
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
-    assert len(data_links) > 0, 'Should have 3 output files'
+    assert len(data_links) > 0, 'No data files in results'
 
     # All output files should have the correct processing tags.
     processing_tags = ['reformatted']
