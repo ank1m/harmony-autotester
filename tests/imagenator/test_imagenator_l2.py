@@ -57,11 +57,12 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         assert len(filtering_variables) > 0, (
             f"Harmony request failed: {service_collection['concept_id']} has no filtering variables"
         )
+        max_results=3
         print(f"Using variable {filtering_variables[0]} for collection {service_collection['concept_id']}")
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
             variables=filtering_variables[0],
-            max_results=3,
+            max_results=max_results,
             format="image/png"
         )
 
@@ -75,7 +76,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         )
 
         # Check the URLs for results are all of the expected type.
-        ensure_correct_files_created(result_json['links'])
+        ensure_correct_files_created(result_json['links'], max_results)
     except AssertionError as exception:
         # Cache error message and re-raise the AssertionError to fail the test
         url = (
@@ -101,7 +102,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         raise AssertionError('Unexpected request failure') from exception
 
 
-def ensure_correct_files_created(harmony_result_json_links: list[dict]):
+def ensure_correct_files_created(harmony_result_json_links: list[dict], max_results:int):
     """Helper function to check available data links in Harmony results JSON.
 
     Will ensure:
@@ -111,7 +112,7 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
-    assert len(data_links) == 3, 'Should have 3 output files'
+    assert len(data_links) == max_results*3, 'Should have 3 output files'
 
     # All output files should have the correct processing tags.
     processing_tags = ['reformatted']
