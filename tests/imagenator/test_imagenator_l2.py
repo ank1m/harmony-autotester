@@ -31,7 +31,7 @@ def get_filter_variables(
         if rurl:
             for r in rurl:
                 if r['URLContentType'] == 'VisualizationURL':
-                    vars.append(umm['Definition'])
+                    vars.append(umm['Name'])
     return vars
 
 def test_imagenator_l2(failed_tests, harmony_client, service_collection):
