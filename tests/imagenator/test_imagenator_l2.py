@@ -57,12 +57,12 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         assert len(filtering_variables) > 0, (
             f"Harmony request failed: {service_collection['concept_id']} has no filtering variables"
         )
-        max_results=3
+       
         print(f"Using variable {filtering_variables[0]} for collection {service_collection['concept_id']}")
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
             variables=filtering_variables[0],
-            max_results=max_results,
+            max_results=10,
             format="image/png"
         )
 
