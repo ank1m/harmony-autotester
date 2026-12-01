@@ -7,5 +7,6 @@
   "S3671933145-XYZ_PROV": "tests/smap_l2_subsetter_net2cog",
   "S3671941188-XYZ_PROV": "tests/hoss_regridder_reformatter",
   "S4057306097-XYZ_PROV": "tests/hoss_opendap_url",
-  "S3616918926-LARC_CLOUD": "tests/imagenator"
+  "S3616918926-LARC_CLOUD": "tests/imagenator",
+  "S3616918458-LARC_CLOUD": "tests/imagenator"
 }
