@@ -19,7 +19,6 @@ def test_casper(failed_tests, harmony_client, service_collection):
     fixtures common to all Harmony services under test.
 
     """
-    print(os.environ.get('SERVICE_NAME'))
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
         max_results=1,

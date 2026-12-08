@@ -1,5 +1,7 @@
 """pytest suite for Harmony imagenator converter."""
 
+import os 
+
 from harmony import CapabilitiesRequest, Collection
 
 from tests.conftest import AutotesterRequest
@@ -47,6 +49,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
     """
     try:
         harmony_request = None
+        print(os.environ.get('SERVICE_NAME'))
 
         cap_request = CapabilitiesRequest(
             collection_id=service_collection['concept_id']
