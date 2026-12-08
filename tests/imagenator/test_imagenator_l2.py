@@ -49,7 +49,6 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
     """
     try:
         harmony_request = None
-        print(f"sn => {os.environ.get('SERVICE_NAME')}")
 
         cap_request = CapabilitiesRequest(
             collection_id=service_collection['concept_id']
@@ -71,6 +70,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
+        print(f"job json {vars(result_json)}")
         
         # Check the response was successful
         assert result_json['status'] == 'successful', (
