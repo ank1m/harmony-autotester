@@ -70,7 +70,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f"job json {vars(result_json)}")
+        print(f"job json {result_json}")
         
         # Check the response was successful
         assert result_json['status'] == 'successful', (
