@@ -44,6 +44,13 @@ class AutotesterRequest(Request):
         labels.append(current_test.split("::")[0])
         super().__init__(**kwargs, labels=labels)
 
+class AutotesterClient(Client):
+    """Child class of harmony-py Client adding service name."""
+
+    def __init__(self, **kwargs):
+        """Propagate kwargs and add a service name."""
+        service_name = os.environ.get('SERVICE_NAME')
+        super().__init__(**kwargs)
 
 service_collections = json.loads(os.environ.get('SERVICE_COLLECTIONS', '[]'))
 
