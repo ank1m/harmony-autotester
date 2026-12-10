@@ -37,7 +37,7 @@ def test_hoss_projection_gridded(
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f"json servicename {result_json['serviceName']}")
+        print(f"hoss_projection_gridded: json servicename {result_json['serviceName']}")
 
         # Check the response was successful
         assert result_json['status'] == 'successful', (

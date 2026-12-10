@@ -81,7 +81,7 @@ def test_sambah(failed_tests, harmony_client, service_collection, earthaccess_lo
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f' result json {result_json}')
+        print(f'sambah: result json {result_json}')
         # Check the response was successful
         assert result_json['status'] == 'successful', (
             f'Harmony request failed:\n\n{result_json["message"]}'
