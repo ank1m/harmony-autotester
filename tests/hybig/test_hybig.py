@@ -30,6 +30,7 @@ def test_hybig(failed_tests, harmony_client, service_collection):
         print(harmony_client.request_as_url(harmony_request))
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
+        print(f"json servicename {result_json['serviceName']}")
 
         # Check the response was successful
         assert result_json['status'] == 'successful', (
