@@ -49,7 +49,7 @@ class AutotesterClient(Client):
 
     def __init__(self, **kwargs):
         """Propagate kwargs and add a service name."""
-        service_name = os.environ.get('SERVICE_NAME')
+        service_name = os.environ.get("PYTEST_CURRENT_TEST", "")
         super().__init__(**kwargs)
 
 service_collections = json.loads(os.environ.get('SERVICE_COLLECTIONS', '[]'))
@@ -130,7 +130,7 @@ def harmony_client():
     environment_string = os.environ.get('EARTHDATA_ENVIRONMENT')
     earthdata_username = os.environ.get('EARTHDATA_USERNAME')
     earthdata_password = os.environ.get('EARTHDATA_PASSWORD')
-    return Client(
+    return AutotesterClient(
         auth=(earthdata_username, earthdata_password),
         env=environment_mapping.get(environment_string),
     )
