@@ -3,6 +3,7 @@
 from datetime import datetime
 from typing import Any
 from urllib import request
+from urllib.parse import urlsplit 
 
 import json
 
@@ -183,6 +184,10 @@ def get_filter_variables(
     
     # Set base cmr_url based on environment and then build CMR query based on variables
     #  in collection.
+    res = urlsplit(capabilities['services'][0]['href'])
+    cmr_root = f'{res.scheme}://{res.netloc}'
+    cmr_url1 = f'{cmr_root}/search/variables.umm_json?page_size=100'
+    print(cmr_url1)
     if "cmr.uat" in capabilities['services'][0]['href']:
         cmr_url = "https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
     else:
