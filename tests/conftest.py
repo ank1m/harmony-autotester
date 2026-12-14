@@ -20,7 +20,7 @@ from pathlib import Path
 
 import earthaccess
 import pytest
-from harmony import CapabilitiesRequest, Client, Environment, Request
+from harmony import CapabilitiesRequest, Client, Environment, Request, serviceIDToCanonicalServiceName
 
 environment_mapping = {
     'production': Environment.PROD,
@@ -52,6 +52,8 @@ class AutotesterClient(Client):
         super().__init__(**kwargs)
         service_name = os.environ.get("SERVICE_NAME", "")
         print(service_name)
+        foo = serviceIDToCanonicalServiceName(SERVICE_CONCEPT_ID)
+        print(f' foo {foo}')
         self.service_name = service_name
 
 
