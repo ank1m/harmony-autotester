@@ -4,10 +4,10 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest
+from tests.conftest import AutotesterRequest, autotester_client
 
 
-def test_hybig(failed_tests, harmony_client, service_collection):
+def test_hybig(failed_tests, service_collection):
     """Run a request against HyBIG and make sure it is successful.
 
     As a lightweight example, this test will check the Harmony request
@@ -19,7 +19,8 @@ def test_hybig(failed_tests, harmony_client, service_collection):
     fixtures common to all Harmony services under test.
 
     """
-    service_name = "sds/hybig"
+    autotester_client = autotester_client("sds/HyBIG")
+ 
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
         max_results=1,
@@ -28,14 +29,14 @@ def test_hybig(failed_tests, harmony_client, service_collection):
 
     try:
         # Submit the job and get the JSON output once completed
-        print(harmony_client.request_as_url(harmony_request))
-        harmony_job_id = harmony_client.submit(harmony_request)
-        result_json = harmony_client.result_json(harmony_job_id)
+        print(autotester_client.request_as_url(harmony_request))
+        harmony_job_id = autotester_client.submit(harmony_request)
+        result_json = autotester_client.result_json(harmony_job_id)
         print(f"hybig: json servicename {result_json['serviceName']}")
 
         # Check the response was successful
         if result_json['status'] != 'successful':
-            if result_json['serviceName'] != service_name:
+            if result_json['serviceName'] != autotester_client.service_name:
                 assert result_json['status'] == 'successful', (
                     f'Harmony request failed in {result_json['serviceName']}:\n\n{result_json["message"]}'
                 )
@@ -52,7 +53,7 @@ def test_hybig(failed_tests, harmony_client, service_collection):
             {
                 **service_collection,
                 'error': str(exception),
-                'url': harmony_client.request_as_url(harmony_request),
+                'url': autotester_client.request_as_url(harmony_request),
             }
         )
         raise
