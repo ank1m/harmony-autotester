@@ -19,6 +19,7 @@ def test_hybig(failed_tests, autotester_harmony_client, service_collection):
     fixtures common to all Harmony services under test.
 
     """
+    print(autotester_harmony_client)
     autotester_harmony_client.service_name = "sds/HyBIG"
  
     harmony_request = AutotesterRequest(
