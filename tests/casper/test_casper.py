@@ -24,8 +24,8 @@ def test_casper(failed_tests, harmony_client, service_collection):
         max_results=1,
         format='text/csv',
     )
-    print(harmony_client)
-    print(f'casper AutotesterRequest {vars(harmony_request)}')
+    print(f'casper AutotesterClient {vars(harmony_client)}')
+    #print(f'casper AutotesterRequest {vars(harmony_request)}')
     try:
         # Submit the job and get the JSON output once completed
         print(harmony_client.request_as_url(harmony_request))
