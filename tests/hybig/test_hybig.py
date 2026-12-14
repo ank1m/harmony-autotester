@@ -20,7 +20,7 @@ def test_hybig(failed_tests, service_collection):
 
     """
     autotester_client = autotester_harmony_client("sds/HyBIG")
-    print(autotester_client)
+    print(vars(autotester_client))
 
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
