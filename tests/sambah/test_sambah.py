@@ -26,6 +26,8 @@ def test_sambah(failed_tests, harmony_client, service_collection, earthaccess_lo
     fixtures common to all Harmony services under test.
 
     """
+    print(f'casper AutotesterClient {vars(harmony_client)}')
+
     try:
         harmony_request = None
 
