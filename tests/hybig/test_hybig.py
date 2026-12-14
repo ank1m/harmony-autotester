@@ -19,6 +19,7 @@ def test_hybig(failed_tests, harmony_client, service_collection):
     fixtures common to all Harmony services under test.
 
     """
+    service_name = "sds/hybig"
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
         max_results=1,
@@ -30,14 +31,19 @@ def test_hybig(failed_tests, harmony_client, service_collection):
         print(harmony_client.request_as_url(harmony_request))
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f'result {result_json}')
         print(f"hybig: json servicename {result_json['serviceName']}")
 
         # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
-
+        if result_json['status'] != 'successful':
+            if result_json['serviceName'] != service_name:
+                assert result_json['status'] == 'successful', (
+                    f'Harmony request failed in {result_json['serviceName']}:\n\n{result_json["message"]}'
+                )
+            else:
+                assert result_json['status'] == 'successful', (
+                     f'Harmony request failed in:\n\n{result_json["message"]}'
+                 )
+                
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
     except AssertionError as exception:
