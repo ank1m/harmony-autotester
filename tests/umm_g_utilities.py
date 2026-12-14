@@ -174,34 +174,27 @@ def generate_near_full_variable_subset(
 def get_filter_variables(
     capabilities: dict[str, Any],
 ) -> list[str]:
-    """Returns list of variables that can be used for filtering. Looks for 
-        visualization relatedURL.
-    """
+    """Returns list of variables that can be used for filtering."""
     vars = []
     variables = capabilities.get('variables', None)
     if not variables:
         return vars
-    
-    # Set base cmr_url based on environment and then build CMR query based on variables
-    #  in collection.
+
+    # Create CMR Search URL to get varaiables
     res = urlsplit(capabilities['services'][0]['href'])
     cmr_root = f'{res.scheme}://{res.netloc}'
     cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
-    #print(cmr_url1)
-    #if "cmr.uat" in capabilities['services'][0]['href']:
-    #    cmr_url = "https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
-    #else:
-    #    cmr_url = "https://cmr.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+
     for variable in variables:
-        cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
-        
+        cmr_url += f'&concept_id={variable["href"].split("/")[-1]}'
+
     cmr_response = request.urlopen(cmr_url)
     cmr_results = json.loads(cmr_response.read().decode('utf-8'))
     for item in cmr_results['items']:
-        umm = item.get("umm", None)
-        rurl = umm.get("RelatedURLs", None)
+        umm = item.get('umm', None)
+        rurl = umm.get('RelatedURLs', None)
         if rurl:
             for r in rurl:
-                if r["URLContentType"] == "VisualizationURL":
-                    vars.append(umm["Name"])
+                if r['URLContentType'] == 'VisualizationURL':
+                    vars.append(umm['Name'])
     return vars
