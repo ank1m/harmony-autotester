@@ -10,6 +10,7 @@ from tests.umm_g_utilities import generate_partial_spatial_box
 def test_hoss_projection_gridded(
     failed_tests, harmony_client, service_collection, earthaccess_login
 ):
+    print(f'casper AutotesterClient {vars(harmony_client)}')
     """Run a variable and bounding box subset request for HOSS-projection-gridded."""
     try:
         harmony_request = None

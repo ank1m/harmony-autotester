@@ -16,6 +16,7 @@ def test_hoss_regridder_reformatter(
     This test requests all variables and net2cog will only convert gridded variables.
 
     """
+    print(f'casper AutotesterClient {vars(harmony_client)}')
     try:
         harmony_request = None
 
