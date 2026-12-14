@@ -124,7 +124,7 @@ def service_collection(request):
 
 
 @pytest.fixture(scope='session')
-def autotester_client(serviceName):
+def autotester_harmony_client(serviceName):
     """A harmony-py Client object for making requests."""
     print("in harmony_client")
     environment_string = os.environ.get('EARTHDATA_ENVIRONMENT')

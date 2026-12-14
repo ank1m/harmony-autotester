@@ -4,7 +4,7 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest, autotester_client
+from tests.conftest import AutotesterRequest, autotester_harmony_client
 
 
 def test_hybig(failed_tests, service_collection):
@@ -19,7 +19,7 @@ def test_hybig(failed_tests, service_collection):
     fixtures common to all Harmony services under test.
 
     """
-    autotester_client = autotester_client("sds/HyBIG")
+    autotester_client = autotester_harmony_client("sds/HyBIG")
  
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
