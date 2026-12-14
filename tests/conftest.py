@@ -50,7 +50,7 @@ class AutotesterClient(Client):
     def __init__(self, **kwargs):
         """Propagate kwargs and add a service name."""
         super().__init__(**kwargs, )
-        service_name = os.environ.get("PYTEST_CURRENT_TEST", "")
+        service_name = os.environ.get("SERVICE_NAME", "")
         print(service_name)
         self.service_name = service_name
 

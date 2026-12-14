@@ -77,6 +77,7 @@ jobs:
         env:
           SERVICE_CONCEPT_ID: ${{ matrix.service.concept_id }}
           EARTHDATA_ENVIRONMENT: ${{ vars.EARTHDATA_ENVIRONMENT }}
+          SERIVCE_NAME: ${{ matrix.service.name }}
 
       # Steps below here only executed if there is a relevant test directory
       - name: Install dependencies
