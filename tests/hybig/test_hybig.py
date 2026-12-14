@@ -4,10 +4,10 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest, autotester_harmony_client
+from tests.conftest import AutotesterRequest
 
 
-def test_hybig(failed_tests, service_collection):
+def test_hybig(failed_tests, autotester_harmony_client, service_collection):
     """Run a request against HyBIG and make sure it is successful.
 
     As a lightweight example, this test will check the Harmony request
@@ -19,7 +19,7 @@ def test_hybig(failed_tests, service_collection):
     fixtures common to all Harmony services under test.
 
     """
-    autotester_client = autotester_harmony_client("sds/HyBIG")
+    autotester_harmony_client.service_name = "sds/HyBIG"
  
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
