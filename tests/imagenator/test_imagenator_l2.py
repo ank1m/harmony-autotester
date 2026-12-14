@@ -4,7 +4,7 @@ import os
 
 from harmony import CapabilitiesRequest, Collection
 
-from tests.conftest import AutotesterRequest
+from tests.conftest import AutotesterRequest, autotester_harmony_client
 from tests.umm_g_utilities import (
     get_filter_variables,
 )
@@ -35,7 +35,7 @@ from tests.umm_g_utilities import (
 #                    vars.append(umm["Name"])
 #    return vars
 
-def test_imagenator_l2(failed_tests, harmony_client, service_collection):
+def test_imagenator_l2(failed_tests, service_collection):
     """Run a request against the imagenator_l2 chain and make sure it is successful.
 
     As a lightweight example, this test will check the Harmony request
@@ -49,6 +49,8 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
     """
     try:
         harmony_request = None
+        harmony_client = autotester_harmony_client(service_name="sds/HyBIG")
+        print(vars(harmony_client))
 
         cap_request = CapabilitiesRequest(
             collection_id=service_collection['concept_id']
