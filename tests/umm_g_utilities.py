@@ -186,12 +186,12 @@ def get_filter_variables(
     #  in collection.
     res = urlsplit(capabilities['services'][0]['href'])
     cmr_root = f'{res.scheme}://{res.netloc}'
-    cmr_url1 = f'{cmr_root}/search/variables.umm_json?page_size=100'
-    print(cmr_url1)
-    if "cmr.uat" in capabilities['services'][0]['href']:
-        cmr_url = "https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
-    else:
-        cmr_url = "https://cmr.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+    cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
+    #print(cmr_url1)
+    #if "cmr.uat" in capabilities['services'][0]['href']:
+    #    cmr_url = "https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
+    #else:
+    #    cmr_url = "https://cmr.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
     for variable in variables:
         cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
         
