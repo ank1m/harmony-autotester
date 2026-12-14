@@ -214,7 +214,8 @@ def get_all_harmony_services(
 
         if cmr_graph_response.ok:
             json_data = cmr_graph_response.json()
-
+            for service in json_data['data']['services']['items']:
+                print(service)
             # Add service information to harmony_services aggregator:
             harmony_services.extend(
                 [
