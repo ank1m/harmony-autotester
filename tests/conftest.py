@@ -175,11 +175,9 @@ def get_configured_variable_names(
 def evaluate_status(service_name, result_json):
     print(result_json['serviceName'])
     if result_json['status'] != 'successful':
-        if result_json['serviceName'] != service_name:
-            assert result_json['status'] == 'successful', (
+            assert result_json['serviceName'] != service_name, (
                 f'Harmony request failed. {result_json["serviceName"]} called instead of {service_name}'
             )
-        else:
-            assert result_json['status'] == 'successful', (
+            assert result_json['serviceName'] == service_name, (
                     f'Harmony request failed in:\n\n{result_json["message"]}'
             )
