@@ -3,7 +3,7 @@
 import earthaccess
 from harmony import BBox, Collection
 
-from tests.conftest import AutotesterRequest, get_configured_variable_names
+from tests.conftest import AutotesterRequest, get_configured_variable_names, evaluate_success
 from tests.umm_g_utilities import generate_partial_spatial_box
 
 
@@ -38,10 +38,8 @@ def test_hoss_opendap_url(
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
 
-        # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
+        # Check status and record accurate error message if not successful
+        evaluate_success("sds/hoss-opendap-url", result_json)
 
         # Check the result is an OPeNDAP request URL, not a staged file.
         ensure_opendap_url_returned(result_json['links'], result_json['message'])

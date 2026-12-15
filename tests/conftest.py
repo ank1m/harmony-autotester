@@ -172,12 +172,12 @@ def get_configured_variable_names(
 @pytest.mark.parametrize(
     "service_name, result_json"
 )
-def evaluate_status(service_name, result_json):
+def evaluate_success(service_name, result_json):
     print(result_json['serviceName'])
     if result_json['status'] != 'successful':
             assert result_json['serviceName'] == service_name, (
-                f'Harmony request failed. {result_json["serviceName"]} called instead of {service_name}'
+                f'Harmony request failed:\n{result_json["serviceName"]} called instead of {service_name}'
             )
             assert result_json['serviceName'] != service_name, (
-                    f'Harmony request failed in:\n\n{result_json["message"]}'
+                f'Harmony request failed:\n\n{result_json["message"]}'
             )
