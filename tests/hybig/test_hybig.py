@@ -4,7 +4,7 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest
+from tests.conftest import AutotesterRequest, failure_error_message
 
 
 def test_hybig(failed_tests, harmony_client, service_collection):
@@ -31,10 +31,9 @@ def test_hybig(failed_tests, harmony_client, service_collection):
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
 
-        # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
+        # If job wasn't successful, record accurate error message
+        if result_json['status'] != 'successful':
+            failure_error_message("sds/HyBIG", result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])

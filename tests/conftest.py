@@ -168,3 +168,16 @@ def get_configured_variable_names(
     cap_request = CapabilitiesRequest(collection_id=collection_id)
     capabilities = harmony_client.submit(cap_request)
     return [v['name'] for v in capabilities.get('variables') or []] or ['all']
+
+@pytest.mark.parametrize(
+    "service_name, result_json"
+)
+def failure_error_message(service_name, result_json):
+    if result_json['serviceName'] != service_name:
+        assert result_json['status'] == 'successful', (
+            f'Harmony request failed. {result_json["serviceName"]} called instead of {service_name}'
+        )
+    else:
+        assert result_json['status'] == 'successful', (
+                f'Harmony request failed in:\n\n{result_json["message"]}'
+        )
