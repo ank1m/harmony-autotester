@@ -2,7 +2,7 @@
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest, evaluate_success
+from tests.conftest import AutotesterRequest, process_failure
 
 
 def test_casper(failed_tests, harmony_client, service_collection):
@@ -30,7 +30,8 @@ def test_casper(failed_tests, harmony_client, service_collection):
         result_json = harmony_client.result_json(harmony_job_id)
 
         # Check status and record accurate error message if not successful
-        evaluate_success("asdc/casper", result_json)
+        if result_json['status'] != 'successful':
+            process_failure("asdc/casper", result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])

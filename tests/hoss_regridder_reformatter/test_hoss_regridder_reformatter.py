@@ -3,7 +3,7 @@
 import earthaccess
 from harmony import BBox, Collection
 
-from tests.conftest import AutotesterRequest, evaluate_success
+from tests.conftest import AutotesterRequest, process_failure
 from tests.umm_g_utilities import generate_partial_spatial_box
 
 
