@@ -169,7 +169,7 @@ def get_configured_variable_names(
     capabilities = harmony_client.submit(cap_request)
     return [v['name'] for v in capabilities.get('variables') or []] or ['all']
 
-@pytest.mark.parametrize(
+@pytest.mark.parameterize(
     "service_name, result_json"
 )
 def evaluate_success(service_name, result_json):
