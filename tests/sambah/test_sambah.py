@@ -84,7 +84,7 @@ def test_sambah(failed_tests, harmony_client, service_collection, earthaccess_lo
 
         # Check status and record accurate error message if not successful
         if result_json['status'] != 'successful':
-            process_failure("l2-subsetter-batchee-stitchee-concise", result_json)
+            process_failure("sambah", result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
