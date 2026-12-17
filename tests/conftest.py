@@ -173,7 +173,7 @@ def get_configured_variable_names(
 def process_failure(service_name, result_json):
     print(result_json['serviceName'])
     # if result_json['serviceName'] != service_name:
-    assert result_json['status'] != 'successful' and result_json['serviceName'] == service_name, (
+    assert result_json['status'] != 'successful' and result_json['serviceName'] != service_name, (
         f'Harmony request failed:\n{result_json["serviceName"]} called instead of {service_name}'
     )
     # else:
