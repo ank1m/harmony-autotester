@@ -177,7 +177,7 @@ def process_failure(service_name, result_json):
         f'Harmony request failed:\n{result_json["serviceName"]} called instead of {service_name}'
     )
     # else:
-    assert result_json['status'] != 'successful', (
+    assert result_json['status'] == 'successful', (
         f'Harmony request failed:\n\n{result_json["message"]}'
     )
 
