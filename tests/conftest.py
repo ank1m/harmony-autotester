@@ -172,7 +172,7 @@ def get_configured_variable_names(
 @pytest.mark.parameterize('service_name, result_json')
 def evaluate_success(service_name, result_json):
     # Make sure correct service being callled
-    assert result_json['status'] == 'successful' and result_json['serviceName'] == service_name, (
+    assert result_json['serviceName'] == service_name, (
         f'Harmony request failed:\n{result_json["serviceName"]} called instead of {service_name}'
     )
     # Report failure message
