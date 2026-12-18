@@ -38,7 +38,7 @@ def test_sambah_casper(
         # Want output box to be 60% of orginal
         west, east, south, north = generate_partial_spatial_box(
             selected_granule,
-            output_size=60.0,
+            output_size=50.0,
         )
 
         harmony_request = AutotesterRequest(
