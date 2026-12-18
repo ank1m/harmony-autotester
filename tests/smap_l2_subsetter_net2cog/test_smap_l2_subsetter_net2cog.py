@@ -3,7 +3,7 @@
 import earthaccess
 from harmony import BBox, Collection
 
-from tests.conftest import AutotesterRequest, get_configured_variable_names, process_failure
+from tests.conftest import AutotesterRequest, get_configured_variable_names, evaluate_success
 from tests.umm_g_utilities import generate_partial_spatial_box
 
 
@@ -43,7 +43,7 @@ def test_smap_l2_subsetter_net2cog(
 
         # Check status and record accurate error message if not successful
         #if result_json['status'] != 'successful':
-        process_failure("sds/smap-l2-subsetter-net2cog", result_json)
+        evaluate_success("sds/smap-l2-subsetter-net2cog", result_json)
 
         # Check the URLs for results are all of the expected type and names.
         ensure_correct_files_created(result_json['links'], variables)
