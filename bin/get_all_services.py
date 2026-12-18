@@ -57,6 +57,7 @@ def get_authenticated_session(
     requests made via that session.
 
     """
+    print(earthdata_url, earthdata_username, earthdata_password)
     earthdata_bearer_token = get_earthdata_bearer_token(
         earthdata_url, earthdata_username, earthdata_password
     )
