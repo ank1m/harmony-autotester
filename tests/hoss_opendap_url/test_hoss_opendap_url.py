@@ -39,8 +39,8 @@ def test_hoss_opendap_url(
         result_json = harmony_client.result_json(harmony_job_id)
 
         # Check status and record accurate error message if not successful
-        if result_json['status'] != 'successful':
-            process_failure("sds/hoss-opendap-url", result_json)
+        #if result_json['status'] != 'successful':
+        process_failure("sds/hoss-opendap-url", result_json)
 
         # Check the result is an OPeNDAP request URL, not a staged file.
         ensure_opendap_url_returned(result_json['links'], result_json['message'])

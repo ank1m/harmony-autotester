@@ -42,8 +42,8 @@ def test_smap_l2_subsetter_net2cog(
         result_json = harmony_client.result_json(harmony_job_id)
 
         # Check status and record accurate error message if not successful
-        if result_json['status'] != 'successful':
-            process_failure("sds/smap-l2-subsetter-net2cog", result_json)
+        #if result_json['status'] != 'successful':
+        process_failure("sds/smap-l2-subsetter-net2cog", result_json)
 
         # Check the URLs for results are all of the expected type and names.
         ensure_correct_files_created(result_json['links'], variables)

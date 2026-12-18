@@ -38,7 +38,7 @@ def test_sambah_casper(
         # Want output box to be 60% of orginal
         west, east, south, north = generate_partial_spatial_box(
             selected_granule,
-            output_size=50.0,
+            output_size=60.0,
         )
 
         harmony_request = AutotesterRequest(
@@ -53,8 +53,8 @@ def test_sambah_casper(
         result_json = harmony_client.result_json(harmony_job_id)
 
          # Check status and record accurate error message if not successful
-        if result_json['status'] != 'successful':
-            process_failure("l2-subsetter-batchee-stitchee-concise", result_json)
+        #if result_json['status'] != 'successful':
+        process_failure("l2-subsetter-batchee-stitchee-concise", result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
