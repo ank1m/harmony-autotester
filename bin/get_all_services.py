@@ -30,7 +30,7 @@ def get_earthdata_bearer_token(
     )
     existing_tokens_response.raise_for_status()
     existing_tokens_json = existing_tokens_response.json()
-
+    print(existing_tokens_response)
     if len(existing_tokens_json) == 0:
         new_token_response = requests.post(
             f'{earthdata_url}/api/users/token',
