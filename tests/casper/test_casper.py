@@ -1,10 +1,8 @@
 """pytest suite for Harmony casper converter."""
 
-import os
-
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest, AutotesterClient
+from tests.conftest import AutotesterRequest
 
 
 def test_casper(failed_tests, harmony_client, service_collection):
@@ -24,14 +22,11 @@ def test_casper(failed_tests, harmony_client, service_collection):
         max_results=1,
         format='text/csv',
     )
-    print(f'casper AutotesterClient {vars(harmony_client)}')
-    #print(f'casper AutotesterRequest {vars(harmony_request)}')
+
     try:
         # Submit the job and get the JSON output once completed
-        print(harmony_client.request_as_url(harmony_request))
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f"casper: json servicename {result_json['serviceName']}")
 
         # Check the response was successful
         assert result_json['status'] == 'successful', (
