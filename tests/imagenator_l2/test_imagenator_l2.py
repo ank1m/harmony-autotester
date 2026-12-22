@@ -1,42 +1,11 @@
-"""pytest suite for Harmony imagenator converter."""
-
-import os 
-
 from harmony import CapabilitiesRequest, Collection
 
-from tests.conftest import AutotesterRequest, autotester_harmony_client
-from tests.umm_g_utilities import (
-    get_filter_variables,
-)
+from tests.conftest import AutotesterRequest
+from tests.umm_var_utilities import get_visualization_variable
 
-#def get_filter_variables(
-#    capabilities: dict[str, Any],
-#) -> list[str]:
-#    """Returns list of variables that can be used for filtering
-#
-#    Removes one variable from the full variable list to avoid
-#    requesting all variables during subsetting tests.
-#    """
-#    vars = []
-#    variables = capabilities.get('variables', None)
-#    if not variables:
-#        return vars
-#    cmr_url="https://cmr.uat.earthdata.nasa.gov/search/variables.umm_json?page_size=100"
-#    for variable in variables:
-#        cmr_url += f"&concept_id={variable['href'].split('/')[-1]}"
-#    cmr_response = request.urlopen(cmr_url)
-#    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
-#    for item in cmr_results['items']:
-#        umm = item.get("umm", None)
-#        rurl = umm.get("RelatedURLs", None)
-#        if rurl:
-#            for r in rurl:
-#                if r["URLContentType"] == "VisualizationURL":
-#                    vars.append(umm["Name"])
-#    return vars
 
-def test_imagenator_l2(failed_tests, service_collection):
-    """Run a request against the imagenator_l2 chain and make sure it is successful.
+def test_imagenator_l2(failed_tests, harmony_client, service_collection):
+    """Run a request against the imagenator_L2 chain and make sure it is successful.
 
     As a lightweight example, this test will check the Harmony request
     returned a successful status and the output STAC contains only expected
@@ -49,31 +18,28 @@ def test_imagenator_l2(failed_tests, service_collection):
     """
     try:
         harmony_request = None
-        harmony_client = autotester_harmony_client(service_name="sds/HyBIG")
-        print(vars(harmony_client))
 
         cap_request = CapabilitiesRequest(
             collection_id=service_collection['concept_id']
         )
         capabilities = harmony_client.submit(cap_request)
-        filtering_variables = get_filter_variables(capabilities)
-        assert len(filtering_variables) > 0, (
-            f"Harmony request failed: {service_collection['concept_id']} has no filtering variables"
+        visualization_variable = get_visualization_variable(capabilities)
+        assert visualization_variable, (
+            f'Harmony request failed: {service_collection["concept_id"]} \
+            has no filtering variables'
         )
-       
-        print(f"Using variable {filtering_variables[0]} for collection {service_collection['concept_id']}")
+
         harmony_request = AutotesterRequest(
             collection=Collection(id=service_collection['concept_id']),
-            variables=filtering_variables[0],
+            variables=visualization_variable,
             max_results=10,
-            format="image/png"
+            format='image/png',
         )
 
         # Submit the job and get the JSON output once completed
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
-        print(f"imagenator: json servicename {result_json['serviceName']}")
-        
+
         # Check the response was successful
         assert result_json['status'] == 'successful', (
             f'Harmony request failed:\n\n{result_json["message"]}'
@@ -112,7 +78,7 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
     Will ensure:
 
     * "data" files are included in the output STAC. 3 data files produced for
-      each reformatted file
+      each reformatted file.
     * Output file has the expected tags in the filename.
 
     """
