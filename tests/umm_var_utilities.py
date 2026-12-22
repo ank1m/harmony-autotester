@@ -27,7 +27,7 @@ def get_visualization_variable(
         foo += f'&concept_id={variable["href"].split("/")[-1]}'
     print(f'foo {foo}')
     query_params = {
-        "concept_id": f"{[variable['href'].split('/')[-1] for variable in collection_variables]}"
+        "concept_id": [variable['href'].split('/')[-1] for variable in collection_variables]
     }
     print(f"\nquery_params {query_params}")
 
