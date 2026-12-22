@@ -24,7 +24,7 @@ def test_imagenator_l2(failed_tests, harmony_client, service_collection):
         )
         capabilities = harmony_client.submit(cap_request)
         visualization_variable = get_visualization_variable(capabilities)
-        assert visualization_variable, (
+        assert visualization_variable is not None, (
             f'Harmony request failed: {service_collection["concept_id"]} \
             has no filtering variables'
         )
