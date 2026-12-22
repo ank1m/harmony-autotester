@@ -1,3 +1,5 @@
+from os.path import basename
+
 from harmony import CapabilitiesRequest, Collection
 
 from tests.conftest import AutotesterRequest
@@ -83,7 +85,30 @@ def ensure_correct_files_created(harmony_result_json_links: list[dict]):
 
     """
     data_links = [link for link in harmony_result_json_links if link['rel'] == 'data']
-    assert len(data_links) > 0, 'No data files in results'
+    assert len(data_links) >= 3, 'Should have at least 1 png, pgw and aux.xml'
+
+    # All tiles (or whole granule) should have a PNG, a world file and
+    # an auxiliary file:
+    png_files = set(
+        basename(link['href']).replace('.png', '')
+        for link in data_links
+        if link['href'].endswith('.png')
+    )
+
+    pgw_files = set(
+        basename(link['href']).replace('.pgw', '')
+        for link in data_links
+        if link['href'].endswith('.pgw')
+    )
+
+    aux_xml_files = set(
+        basename(link['href']).replace('.png.aux.xml', '')
+        for link in data_links
+        if link['href'].endswith('.png.aux.xml')
+    )
+
+    assert png_files == pgw_files, 'PNG and world file mismatch'
+    assert png_files == aux_xml_files, 'PNG and auxiliary file mismatch'
 
     # All output files should have the correct processing tags.
     processing_tags = ['reformatted']
