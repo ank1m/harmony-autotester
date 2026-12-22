@@ -4,7 +4,11 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest
+from tests.conftest import (
+    AutotesterRequest,
+    check_result_service_name,
+    check_result_status,
+)
 
 
 def test_hybig(failed_tests, harmony_client, service_collection):
@@ -27,14 +31,12 @@ def test_hybig(failed_tests, harmony_client, service_collection):
 
     try:
         # Submit the job and get the JSON output once completed
-        print(harmony_client.request_as_url(harmony_request))
         harmony_job_id = harmony_client.submit(harmony_request)
         result_json = harmony_client.result_json(harmony_job_id)
 
-        # Check the response was successful
-        assert result_json['status'] == 'successful', (
-            f'Harmony request failed:\n\n{result_json["message"]}'
-        )
+        # Check request success and that the correct service was called
+        check_result_service_name('sds/HyBIG', result_json)
+        check_result_status(result_json)
 
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
