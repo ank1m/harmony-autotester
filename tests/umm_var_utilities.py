@@ -36,7 +36,8 @@ def get_visualization_variable(
     cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
 
     query_params = {
-        "concept_id": [variable['href'].split('/')[-1] for variable in collection_variables]
+        "concept_id": \
+        [variable['href'].split('/')[-1] for variable in collection_variables]
     }
     cmr_response = requests.get(cmr_url, params=query_params)
    
