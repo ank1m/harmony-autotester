@@ -4,10 +4,10 @@ from os.path import basename
 
 from harmony import Collection
 
-from tests.conftest import AutotesterRequest, autotester_harmony_client
+from tests.conftest import AutotesterRequest
 
 
-def test_hybig(failed_tests, service_collection):
+def test_hybig(failed_tests, harmony_client, service_collection):
     """Run a request against HyBIG and make sure it is successful.
 
     As a lightweight example, this test will check the Harmony request
@@ -19,9 +19,6 @@ def test_hybig(failed_tests, service_collection):
     fixtures common to all Harmony services under test.
 
     """
-    autotester_client = autotester_harmony_client(service_name="sds/HyBIG")
-    print(vars(autotester_client))
-
     harmony_request = AutotesterRequest(
         collection=Collection(id=service_collection['concept_id']),
         max_results=1,
@@ -30,22 +27,14 @@ def test_hybig(failed_tests, service_collection):
 
     try:
         # Submit the job and get the JSON output once completed
-        print(autotester_client.request_as_url(harmony_request))
-        harmony_job_id = autotester_client.submit(harmony_request)
-        result_json = autotester_client.result_json(harmony_job_id)
-        print(f"hybig: json servicename {result_json['serviceName']}")
+        harmony_job_id = harmony_client.submit(harmony_request)
+        result_json = harmony_client.result_json(harmony_job_id)
 
         # Check the response was successful
-        if result_json['status'] != 'successful':
-            if result_json['serviceName'] != autotester_client.service_name:
-                assert result_json['status'] == 'successful', (
-                    f'Harmony request failed. {result_json["serviceName"]} called instead of {autotester_client.service_name}'
-                )
-            else:
-                assert result_json['status'] == 'successful', (
-                     f'Harmony request failed in:\n\n{result_json["message"]}'
-                 )
-                
+        assert result_json['status'] == 'successful', (
+            f'Harmony request failed:\n\n{result_json["message"]}'
+        )
+
         # Check the URLs for results are all of the expected type.
         ensure_correct_files_created(result_json['links'])
     except AssertionError as exception:
@@ -54,7 +43,7 @@ def test_hybig(failed_tests, service_collection):
             {
                 **service_collection,
                 'error': str(exception),
-                'url': autotester_client.request_as_url(harmony_request),
+                'url': harmony_client.request_as_url(harmony_request),
             }
         )
         raise
