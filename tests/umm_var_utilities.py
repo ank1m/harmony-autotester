@@ -1,4 +1,4 @@
-"""Utility functions for harmony-autotester pytest test suites."""
+"""Variable utility functions for harmony-autotester pytest test suites."""
 
 import requests
 from typing import Any
@@ -49,5 +49,5 @@ def get_visualization_variable(
                 if related_url ['URLContentType'] == 'VisualizationURL':
                         return umm['Name']
     else:
-         print(f'CMR query for variables failed')           
+         print(f'CMR query for visualization variables failed')           
     return visualization_variable
