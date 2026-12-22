@@ -34,7 +34,8 @@ def get_visualization_variable(
     cmr_response = requests.get(cmr_url, params=query_params)
     print(cmr_response.ok)
     if cmr_response.ok:
-        cmr_results = json.loads(cmr_response.read().decode('utf-8'))
+        cmr_results = cmr_response.json()
+        #cmr_results = json.loads(cmr_response.read().decode('utf-8'))
         
         for item in cmr_results['items']:
             umm = item.get('umm', None)
