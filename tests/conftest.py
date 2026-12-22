@@ -124,7 +124,7 @@ def service_collection(request):
     return request.param
 
 
-#@pytest.fixture(scope='session')
+@pytest.fixture(scope='session')
 def autotester_harmony_client(service_name):
     """A harmony-py Client object for making requests."""
     print("in harmony_client")
