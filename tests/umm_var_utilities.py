@@ -22,23 +22,24 @@ def get_visualization_variable(
     cmr_root = f'{res.scheme}://{res.netloc}'
     cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
 
-    #for variable in collection_variables:
-    #    cmr_url += f'&concept_id={variable["href"].split("/")[-1]}'
-
+    foo = ""
+    for variable in collection_variables:
+        foo += f'&concept_id={variable["href"].split("/")[-1]}'
+    print(f'foo {foo}')
     query_params = {
         "concept_id": f"{[variable['href'].split('/')[-1] for variable in collection_variables]}"
     }
     print(f"\nquery_params {query_params}")
 
     cmr_response = requests.get(cmr_url, params=query_params)
-    if not cmr_response.ok:
-        return visualization_variable
-    
-    cmr_results = json.loads(cmr_response.read().decode('utf-8'))
-    
-    for item in cmr_results['items']:
-        umm = item.get('umm', None)
-        for related_url in item.get('umm', {}).get('RelatedURLs', []):
-            if related_url ['URLContentType'] == 'VisualizationURL':
-                    return umm['Name']
+    print(cmr_response.ok)
+    if cmr_response.ok:
+        cmr_results = json.loads(cmr_response.read().decode('utf-8'))
+        
+        for item in cmr_results['items']:
+            umm = item.get('umm', None)
+            for related_url in item.get('umm', {}).get('RelatedURLs', []):
+                if related_url ['URLContentType'] == 'VisualizationURL':
+                        print(f"returning {umm['Name']}")
+                        return umm['Name']
     return visualization_variable
