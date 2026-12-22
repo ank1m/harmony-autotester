@@ -24,10 +24,11 @@ def get_visualization_variable(
 
     #for variable in collection_variables:
     #    cmr_url += f'&concept_id={variable["href"].split("/")[-1]}'
+
     query_params = {
-        "concept_id": "[variable['href'].split('/')[-1] for variable in collection_variables]"
+        "concept_id": f"{[variable['href'].split('/')[-1] for variable in collection_variables]}"
     }
-    print(query_params)
+    print(f"\nquery_params {query_params}")
 
     cmr_response = requests.get(cmr_url, params=query_params)
     if not cmr_response.ok:
