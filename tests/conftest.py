@@ -117,19 +117,15 @@ def service_collection(request):
 
 
 @pytest.fixture(scope='session')
-def harmony_client(service_name):
+def harmony_client():
     """A harmony-py Client object for making requests."""
-    print("in harmony_client")
     environment_string = os.environ.get('EARTHDATA_ENVIRONMENT')
     earthdata_username = os.environ.get('EARTHDATA_USERNAME')
     earthdata_password = os.environ.get('EARTHDATA_PASSWORD')
-    client = Client(
+    return Client(
         auth=(earthdata_username, earthdata_password),
         env=environment_mapping.get(environment_string),
     )
-    client.service_name = service_name
-    return client
-
 
 
 @pytest.fixture(scope='session')
