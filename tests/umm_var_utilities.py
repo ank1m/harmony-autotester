@@ -22,15 +22,15 @@ def get_visualization_variable(
     cmr_root = f'{res.scheme}://{res.netloc}'
     cmr_url = f'{cmr_root}/search/variables.umm_json?page_size=100'
 
-    foo = ""
-    for variable in collection_variables:
-        foo += f'&concept_id={variable["href"].split("/")[-1]}'
-    print(f'foo {foo}')
+   #foo = ""
+   # for variable in collection_variables:
+   #     foo += f'&concept_id={variable["href"].split("/")[-1]}'
+   # print(f'foo {foo}')
     query_params = {
         "concept_id": [variable['href'].split('/')[-1] for variable in collection_variables]
     }
     print(f"\nquery_params {query_params}")
-
+    print(cmr_url)
     cmr_response = requests.get(cmr_url, params=query_params)
     print(cmr_response.ok)
     if cmr_response.ok:
