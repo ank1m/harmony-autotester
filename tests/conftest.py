@@ -189,6 +189,6 @@ def check_result_status(result_json):
     returned from the harmony request.
 
     """
-    assert result_json['status'] != 'successful', (
+    assert result_json['status'] == 'successful', (
         f'Harmony request failed:\n\n{result_json["message"]}'
     )
